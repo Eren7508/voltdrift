@@ -1,33 +1,18 @@
 using UnityEngine;
 
 /// <summary>
-/// Red obstacle cube that decreases the player's Energy on trigger collision.
+/// Red obstacle cube that inherits from Interactable and decreases the player's Energy.
 /// </summary>
-public class RedObstacle : MonoBehaviour
+public class RedObstacle : Interactable
 {
-    [SerializeField] private string obstacleName = "Red Obstacle";
-    [SerializeField] private int energyPenalty = 25;
-
-    private EnergyItemData _obstacleData;
-
-    private void Start()
+    protected override void Apply(PlayerController player)
     {
-        _obstacleData = new EnergyItemData(obstacleName, energyPenalty);
-    }
+        player.Energy -= itemData.Amount;
+        base.Apply(player);
 
-    private void OnTriggerEnter(Collider other)
-    {
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        if (player != null)
+        if (player.IsExhausted)
         {
-            player.Energy -= _obstacleData.Amount;
-            Debug.Log(_obstacleData.Label + " hit! Energy is now: " + player.Energy);
-
-            if (player.IsExhausted)
-            {
-                Debug.Log("Player is exhausted!");
-            }
+            Debug.Log("Player is exhausted!");
         }
     }
 }

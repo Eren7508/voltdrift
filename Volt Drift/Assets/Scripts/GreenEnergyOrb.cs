@@ -1,29 +1,14 @@
 using UnityEngine;
 
 /// <summary>
-/// Green energy orb that increases the player's Energy on trigger collision.
+/// Green energy orb that inherits from Interactable and increases the player's Energy.
 /// </summary>
-public class GreenEnergyOrb : MonoBehaviour
+public class GreenEnergyOrb : Interactable
 {
-    [SerializeField] private string orbName = "Green Energy Orb";
-    [SerializeField] private int energyReward = 20;
-
-    private EnergyItemData _orbData;
-
-    private void Start()
+    protected override void Apply(PlayerController player)
     {
-        _orbData = new EnergyItemData(orbName, energyReward);
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        if (player != null)
-        {
-            player.Energy += _orbData.Amount;
-            Debug.Log(_orbData.Label + " collected! Energy is now: " + player.Energy);
-            Destroy(gameObject);
-        }
+        player.Energy += itemData.Amount;
+        destroyOnTouch = true;
+        base.Apply(player);
     }
 }
